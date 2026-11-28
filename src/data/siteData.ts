@@ -1,0 +1,366 @@
+import type { StackIconName } from "./icons";
+
+// ─────────────────────────────────────────────────────────────
+// Types
+// ─────────────────────────────────────────────────────────────
+
+export interface SocialLinks {
+  twitter: string;
+  instagram: string;
+  linkedin: string;
+  github: string;
+  codeforces: string;
+  leetcode: string;
+  whatsapp: string;
+}
+
+export interface Stat {
+  value: string;
+  label: string;
+}
+
+export interface PersonalInfo {
+  name: string;
+  role: string;
+  tagline: string;
+  subtitle: string;
+  bio: string;
+  availableStatus: string;
+  location: string;
+  email: string;
+  phone: string;
+  stats: Stat[];
+  social: SocialLinks;
+  bookCallLink: string;
+  /** Link to the résumé (Google Doc) shown in the navbar dropdown. */
+  resume: string;
+}
+
+export interface ExperienceEntry {
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  note: string;
+  points: string[];
+}
+
+export interface Education {
+  title: string;
+  type: string;
+  period: string;
+}
+
+export interface Service {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface ComparisonItem {
+  title: string;
+  description: string;
+}
+
+export interface Comparison {
+  good: ComparisonItem;
+  bad: ComparisonItem;
+}
+
+/** A single tech chip on a project card. `icon` is a tech-stack-icons name;
+ *  omit it to render the tech as a plain text chip (e.g. RSA + AES-GCM). */
+export interface TechBadge {
+  name: string;
+  icon?: StackIconName;
+}
+
+export interface Project {
+  title: string;
+  tagline: string;
+  description: string;
+  tech: TechBadge[];
+  features: string[];
+  github: string;
+  /** Omitted for projects without a deployed demo. */
+  live?: string;
+  /** Shown in the card's browser-frame URL bar. */
+  domain: string;
+  /** Optional screenshot shown in the card's browser frame (in /public). */
+  image?: string;
+  /** Hex accent that tints this card's preview gradient and hover glow. */
+  accent: string;
+  featured?: boolean;
+}
+
+export interface ContactService {
+  title: string;
+  description: string;
+}
+
+export interface FooterLink {
+  label: string;
+  href: string;
+}
+
+// ─────────────────────────────────────────────────────────────
+// Data
+// ─────────────────────────────────────────────────────────────
+
+export const personalInfo: PersonalInfo = {
+  name: "Prateek Kushwaha",
+  role: "Backend & Cloud Engineer",
+  tagline: "Backend-Heavy Cloud Engineer",
+  subtitle:
+    "I build dependable, cloud-native backends — microservices, REST APIs, and streaming pipelines across the Spring ecosystem. \nCurrently building an AI mentor with long-term memory of each student at Novi.",
+  bio: "I'm a software engineer who loves building dependable systems and shipping them fast. My stack centers on Java and Python — cloud-native microservices, REST APIs, and streaming pipelines across the Spring ecosystem.\n\nCurrently a Back-End Developer at Novi, building an AI mentor that develops a lasting understanding of each student rather than behaving like a normal chatbot.\n\nRecently I built backends for carbon-related financial services at CARBONSYNC, and earlier interned at Cognifyz Technologies working on Spring Boot and the JVM ecosystem.\n\nIn my spare time I build tools that solve problems I run into — whether that's developer tooling, automation, or anything that makes the job easier. Based in Delhi, India; open to remote, hybrid, or on-site work.",
+  availableStatus: "Open to work · Recruiters welcome",
+  location: "Delhi, India",
+  email: "prateekkushwaha868@gmail.com",
+  phone: "+91 8368737880",
+  stats: [
+    { value: "3", label: "Backend roles" },
+    { value: "3", label: "Featured projects" },
+  ],
+  social: {
+    twitter: "https://x.com/itsprateek4510",
+    instagram: "https://www.instagram.com/itsprateek4510",
+    linkedin: "https://www.linkedin.com/in/itsprateek4510",
+    github: "https://github.com/itsprateek4510",
+    codeforces: "https://codeforces.com/profile/itsprateek4510",
+    leetcode: "https://leetcode.com/itsprateek4510",
+    whatsapp: "https://wa.me/918368737880",
+  },
+  bookCallLink: "https://wa.me/918368737880",
+  resume:
+    "https://docs.google.com/document/d/1k158R1bcwa5I8CYQeMK3JwgRx_qRUMAPUSPx_h4o42Y/edit?usp=sharing",
+};
+
+export const experience: ExperienceEntry[] = [
+  {
+    role: "Back-End Developer",
+    company: "Novi",
+    period: "Aug 2026 – Present",
+    location: "Noida, India · On-site",
+    note: "Building an AI mentor for students that develops a long-term understanding of each student, rather than behaving like a normal chatbot.",
+    points: [
+      "Designing and building backend services that power an AI mentor with long-term memory of each student's progress.",
+      "Engineering REST APIs and data pipelines to serve contextual, personalized responses at scale.",
+      "Using event-driven architecture to keep student interactions asynchronous, durable, and low-latency.",
+    ],
+  },
+  {
+    role: "Back-End Developer",
+    company: "CARBONSYNC",
+    period: "May 2026 – Present",
+    location: "Noida, India · On-site",
+    note: "Building robust backends for carbon-related financial services.",
+    points: [
+      "Developing microservices for carbon emissions ingestion, calculation, and financial reporting.",
+      "Building secure, auditable REST APIs that handle sensitive financial and regulatory data.",
+      "Implementing caching and messaging to keep pipelines scalable and consistent.",
+    ],
+  },
+  {
+    role: "Java Developer",
+    company: "Cognifyz Technologies",
+    period: "Jun 2025 – Jul 2025",
+    location: "Delhi, India · Remote",
+    note: "Internship — Spring Boot, REST APIs, and the JVM ecosystem.",
+    points: [
+      "Built REST APIs with Spring Boot, covering data access, security, and web layers.",
+      "Working hands-on across the JVM ecosystem — Maven, Git flows, writing unit tests with JUnit.",
+    ],
+  },
+];
+
+export const skills: string[] = [
+  "Java",
+  "Spring Boot",
+  "Microservices",
+  "REST APIs",
+  "Python",
+  "Apache Kafka",
+  "Redis",
+  "MySQL",
+  "Docker",
+];
+
+export const education: Education[] = [
+  {
+    title: "B.Tech — Computer Science",
+    type: "Galgotias College",
+    period: "2024–2028",
+  },
+  {
+    title: "12th (PCM) — Modern School",
+    type: "School",
+    period: "2010–2024",
+  },
+];
+
+export const services: Service[] = [
+  {
+    number: "01",
+    title: "Backend Development",
+    description:
+      "Designing dependable microservices and REST APIs with Java and Spring Boot.",
+  },
+  {
+    number: "02",
+    title: "Event-Driven Systems",
+    description:
+      "Building asynchronous, durable pipelines with Kafka, RabbitMQ, and WebSockets.",
+  },
+  {
+    number: "03",
+    title: "Cloud-Native Delivery",
+    description:
+      "Containerizing services with Docker and Linux, tuned with Redis caching and reliable data access.",
+  },
+  {
+    number: "04",
+    title: "AI-Powered Features",
+    description:
+      "Integrating Python-based AI into real products, including long-term memory mentors.",
+  },
+];
+
+export const comparisons: Comparison[] = [
+  {
+    good: {
+      title: "Reliable by Design",
+      description:
+        "Idempotent, deduplicated systems that settle work exactly once",
+    },
+    bad: {
+      title: "Fragile Services",
+      description: "Duplicate work and silent failures under load",
+    },
+  },
+  {
+    good: {
+      title: "Event-Driven & Scalable",
+      description:
+        "Asynchronous pipelines that stay durable and low-latency",
+    },
+    bad: {
+      title: "Tightly Coupled Systems",
+      description: "Synchronous chains that break when one service slows down",
+    },
+  },
+  {
+    good: {
+      title: "Security-Conscious APIs",
+      description:
+        "Auditable endpoints with encryption and sensitive data handled with care",
+    },
+    bad: {
+      title: "Overlooked Edge Cases",
+      description: "Security and failure paths treated as an afterthought",
+    },
+  },
+  {
+    good: {
+      title: "Clear Communication",
+      description:
+        "Open updates and honest trade-offs throughout the build",
+    },
+    bad: {
+      title: "Black-Box Delivery",
+      description: "No visibility into progress, decisions, or blockers",
+    },
+  },
+];
+
+export const projectStats: Stat[] = [
+  { value: "3", label: "Featured projects" },
+  { value: "3", label: "Backend roles" },
+];
+
+/** Projects built end-to-end by Prateek — source links point to his GitHub profile. */
+export const projects: Project[] = [
+  {
+    title: "AI Cloud Cost Detective",
+    tagline: "AI-powered AWS cost & misconfiguration scanner",
+    description:
+      "Finds cloud waste with deterministic boto3 rules — unattached EBS volumes, unused IPs, idle EC2/NAT/load balancers, log groups without retention — and uses Gemini only to explain and prioritize. Savings are computed in code, never by the model.",
+    tech: [
+      { name: "FastAPI" },
+      { name: "Python", icon: "python" },
+      { name: "AWS / boto3", icon: "aws" },
+      { name: "Redis", icon: "redis" },
+      { name: "PostgreSQL" },
+      { name: "Gemini", icon: "gemini" },
+    ],
+    features: [
+      "Eight deterministic rules across EBS, EIP, EC2, NAT, logs, load balancers, snapshots and RDS",
+      "STS AssumeRole + ExternalId — no customer AWS keys stored",
+      "ARQ/Redis background scans with region progress and skipped-check reporting",
+      "Gemini summaries from sanitized findings; Cost Explorer history and weekly email/Slack reports",
+    ],
+    github: "https://github.com/itsprateek4510/AI-Cloud-Cost-Detective",
+    domain: "github.com/itsprateek4510",
+    accent: "#38bdf8",
+    featured: true,
+  },
+  {
+    title: "UPI Offline Mesh Payment System",
+    tagline: "Offline-first UPI over a device-to-device mesh",
+    description:
+      "Payments shouldn't stop when the internet does. This system keeps UPI alive when connectivity drops by routing each transaction through a peer-to-peer mesh of nearby devices until one of them reaches the network.",
+    tech: [
+      { name: "Spring Boot", icon: "spring" },
+      { name: "RSA + AES-GCM" },
+      { name: "P2P Mesh Networking" },
+    ],
+    features: [
+      "Routes payments device-to-device through a P2P mesh",
+      "Hybrid RSA + AES-GCM keeps relay nodes from reading or tampering with packets",
+      "Atomic deduplication settles each payment exactly once",
+    ],
+    github: "https://github.com/itsprateek4510",
+    domain: "github.com/itsprateek4510",
+    accent: "#10b981",
+  },
+  {
+    title: "Git Clone — Python Implementation",
+    tagline: "A from-scratch Git client in Python",
+    description:
+      "Reimplements Git's clone behaviour from scratch with zero Git libraries — speaks the Git HTTP protocol, downloads pack files, and reconstructs the full commit history and working directory.",
+    tech: [
+      { name: "Python", icon: "python" },
+      { name: "Git HTTP Protocol" },
+      { name: "Packfile Parsing" },
+    ],
+    features: [
+      "Fetches refs over the real Git HTTP protocol",
+      "Parses and decompresses packfiles without Git libraries",
+      "Reconstructs commits, trees, and the working directory",
+    ],
+    github: "https://github.com/itsprateek4510",
+    domain: "github.com/itsprateek4510",
+    accent: "#8b5cf6",
+  },
+];
+
+export const contactServices: ContactService[] = [
+  {
+    title: "Backend & Cloud Systems",
+    description:
+      "Building secure, cloud-native services with Java, Spring Boot, and clean REST API design.",
+  },
+  {
+    title: "Event-Driven & AI Systems",
+    description:
+      "Designing asynchronous pipelines with Kafka and Redis, and integrating Python-based AI into real products.",
+  },
+];
+
+export const footerLinks: FooterLink[] = [
+  { label: "Services", href: "#services" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Profile", href: "#profile" },
+  { label: "Reviews", href: "#why-me" },
+  { label: "Contact", href: "#contact" },
+];
