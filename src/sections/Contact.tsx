@@ -123,13 +123,13 @@ export default function Contact() {
 
             {/* Right — Name logo */}
             <div className="hidden lg:flex items-center justify-center">
-              <div className="w-full aspect-[4/5] rounded-3xl overflow-hidden border border-border-subtle relative">
+              <div className="w-full max-w-[260px] aspect-[11/20] rounded-3xl overflow-hidden border border-border-subtle relative">
                 <Image
                   src="/prateek-name-logo.png"
                   alt={personalInfo.name}
                   fill
-                  className="object-contain p-8"
-                  sizes="(max-width: 1024px) 0px, 50vw"
+                  className="object-contain p-4"
+                  sizes="(max-width: 1024px) 0px, 260px"
                 />
               </div>
             </div>
