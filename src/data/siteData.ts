@@ -111,14 +111,14 @@ export const personalInfo: PersonalInfo = {
   role: "Backend & Cloud Engineer",
   tagline: "Backend-Heavy Cloud Engineer",
   subtitle:
-    "I build dependable, cloud-native backends — microservices, REST APIs, and streaming pipelines across the Spring ecosystem. \nCurrently building an AI mentor with long-term memory of each student at Novi.",
-  bio: "I'm a software engineer who loves building dependable systems and shipping them fast. My stack centers on Java and Python — cloud-native microservices, REST APIs, and streaming pipelines across the Spring ecosystem.\n\nCurrently a Back-End Developer at Novi, building an AI mentor that develops a lasting understanding of each student rather than behaving like a normal chatbot.\n\nRecently I built backends for carbon-related financial services at CARBONSYNC, and earlier interned at Cognifyz Technologies working on Spring Boot and the JVM ecosystem.\n\nIn my spare time I build tools that solve problems I run into — whether that's developer tooling, automation, or anything that makes the job easier. Based in Delhi, India; open to remote, hybrid, or on-site work.",
+    "I build dependable, cloud-native backends — microservices, REST APIs, and streaming pipelines across the Spring ecosystem.",
+  bio: "I'm a software engineer who loves building dependable systems and shipping them fast. My stack centers on Java and Python — cloud-native microservices, REST APIs, and streaming pipelines across the Spring ecosystem.\n\nI build backends for carbon-related financial services at CARBONSYNC, and earlier interned at Cognifyz Technologies working on Spring Boot and the JVM ecosystem.\n\nIn my spare time I build tools that solve problems I run into — whether that's developer tooling, automation, or anything that makes the job easier. Based in Delhi, India; open to remote, hybrid, or on-site work.",
   availableStatus: "Open to work · Recruiters welcome",
   location: "Delhi, India",
   email: "prateekkushwaha868@gmail.com",
   phone: "+91 8368737880",
   stats: [
-    { value: "3", label: "Backend roles" },
+    { value: "2", label: "Backend roles" },
     { value: "3", label: "Featured projects" },
   ],
   social: {
@@ -136,18 +136,6 @@ export const personalInfo: PersonalInfo = {
 };
 
 export const experience: ExperienceEntry[] = [
-  {
-    role: "Back-End Developer",
-    company: "Novi",
-    period: "Aug 2026 – Present",
-    location: "Noida, India · On-site",
-    note: "Building an AI mentor for students that develops a long-term understanding of each student, rather than behaving like a normal chatbot.",
-    points: [
-      "Designing and building backend services that power an AI mentor with long-term memory of each student's progress.",
-      "Engineering REST APIs and data pipelines to serve contextual, personalized responses at scale.",
-      "Using event-driven architecture to keep student interactions asynchronous, durable, and low-latency.",
-    ],
-  },
   {
     role: "Back-End Developer",
     company: "CARBONSYNC",
@@ -274,7 +262,7 @@ export const comparisons: Comparison[] = [
 
 export const projectStats: Stat[] = [
   { value: "3", label: "Featured projects" },
-  { value: "3", label: "Backend roles" },
+  { value: "2", label: "Backend roles" },
 ];
 
 /** Projects built end-to-end by Prateek — source links point to his GitHub profile. */
