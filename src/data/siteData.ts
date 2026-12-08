@@ -318,8 +318,8 @@ export const projects: Project[] = [
       "Hybrid RSA + AES-GCM keeps relay nodes from reading or tampering with packets",
       "Atomic deduplication settles each payment exactly once",
     ],
-    github: "https://github.com/itsprateek4510",
-    domain: "github.com/itsprateek4510",
+    github: "https://github.com/itsprateek4510/payment-system",
+    domain: "github.com/itsprateek4510/payment-system",
     accent: "#10b981",
   },
   {
@@ -337,8 +337,8 @@ export const projects: Project[] = [
       "Parses and decompresses packfiles without Git libraries",
       "Reconstructs commits, trees, and the working directory",
     ],
-    github: "https://github.com/itsprateek4510",
-    domain: "github.com/itsprateek4510",
+    github: "https://github.com/itsprateek4510/my_own_git_impl",
+    domain: "github.com/itsprateek4510/my_own_git_impl",
     accent: "#8b5cf6",
   },
 ];
