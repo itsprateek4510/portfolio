@@ -32,7 +32,7 @@ export default function Projects() {
             </span>
           </h2>
           <p className="mt-4 text-text-muted text-[15px] leading-relaxed">
-            Three projects built end-to-end — from the problem statement to working
+            Four projects built end-to-end — from the problem statement to working
             code, with source linked on GitHub.
           </p>
         </motion.div>

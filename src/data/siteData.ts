@@ -119,7 +119,7 @@ export const personalInfo: PersonalInfo = {
   phone: "+91 8368737880",
   stats: [
     { value: "2", label: "Backend roles" },
-    { value: "3", label: "Featured projects" },
+    { value: "4", label: "Featured projects" },
   ],
   social: {
     twitter: "https://x.com/itsprateek4510",
@@ -261,7 +261,7 @@ export const comparisons: Comparison[] = [
 ];
 
 export const projectStats: Stat[] = [
-  { value: "3", label: "Featured projects" },
+  { value: "4", label: "Featured projects" },
   { value: "2", label: "Backend roles" },
 ];
 
@@ -328,6 +328,27 @@ export const projects: Project[] = [
     github: "https://github.com/itsprateek4510/my_own_git_impl",
     domain: "github.com/itsprateek4510/my_own_git_impl",
     accent: "#8b5cf6",
+  },
+  {
+    title: "alvrn — Developer Resource Library",
+    tagline: "Hand-checked library of courses, tools and books",
+    description:
+      "A small library for developers where every course, tool, book and channel is read end-to-end, scored out of ten, and kept only while it still earns its place — organized into sixteen shelves with a deadline board for hackathons and programmes.",
+    tech: [
+      { name: "Next.js", icon: "nextjs" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+    ],
+    features: [
+      "290 hand-checked picks across 16 topic shelves",
+      "Every resource read end-to-end and scored out of ten",
+      "⌘K search with a live hackathon and programme deadline board",
+      "Shelf indexes and filters for fast browsing",
+    ],
+    github: "https://github.com/itsprateek4510/alvrn-student-store",
+    live: "https://alvrn-student-store.vercel.app/",
+    domain: "alvrn-student-store.vercel.app",
+    accent: "#f59e0b",
   },
 ];
 
