@@ -2,10 +2,11 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowUpRight, Lock, Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Lock, Check, BookOpen } from "lucide-react";
 import StackIcon from "tech-stack-icons";
 import { GithubIcon } from "@/components/SocialIcons";
-import type { Project, TechBadge } from "@/data/siteData";
+import { projectSlug, type Project, type TechBadge } from "@/data/siteData";
 import { INVERT_ICONS } from "@/data/icons";
 
 function hexToRgba(hex: string, alpha: number): string {
@@ -162,6 +163,13 @@ function CardLinks({ project }: { project: Project }) {
           <ArrowUpRight size={15} />
         </a>
       )}
+      <Link
+        href={`/projects/${projectSlug(project.title)}`}
+        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white/[0.06] border border-border-subtle text-white text-[13px] font-medium hover:bg-white/[0.12] hover:border-border-hover transition-colors"
+      >
+        <BookOpen size={15} />
+        Detail Project
+      </Link>
       <a
         href={project.github}
         target="_blank"

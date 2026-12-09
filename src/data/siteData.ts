@@ -103,6 +103,18 @@ export interface FooterLink {
 }
 
 // ─────────────────────────────────────────────────────────────
+// Helpers
+// ─────────────────────────────────────────────────────────────
+
+/** URL slug for a project's detail page. */
+export function projectSlug(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+// ─────────────────────────────────────────────────────────────
 // Data
 // ─────────────────────────────────────────────────────────────
 
