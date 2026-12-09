@@ -348,6 +348,7 @@ export const projects: Project[] = [
     github: "https://github.com/itsprateek4510/alvrn-student-store",
     live: "https://alvrn-student-store.vercel.app/",
     domain: "alvrn-student-store.vercel.app",
+    image: "/projects/alvrn.jpg",
     accent: "#f59e0b",
   },
 ];
