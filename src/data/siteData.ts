@@ -338,7 +338,9 @@ export const projects: Project[] = [
       "Reconstructs commits, trees, and the working directory",
     ],
     github: "https://github.com/itsprateek4510/my_own_git_impl",
-    domain: "github.com/itsprateek4510/my_own_git_impl",
+    live: "https://myowngitimpl.vercel.app",
+    domain: "myowngitimpl.vercel.app",
+    image: "/projects/my-own-git.jpg",
     accent: "#8b5cf6",
   },
   {
