@@ -17,6 +17,7 @@ const navLinks: NavLink[] = [
   { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Coding", href: "#coding" },
   { label: "Contact", href: "#contact" },
 ];
 

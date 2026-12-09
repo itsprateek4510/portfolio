@@ -7,6 +7,7 @@ import Experience from "@/sections/Experience";
 import WhyMe from "@/sections/WhyMe";
 import TechStack from "@/sections/TechStack";
 import Projects from "@/sections/Projects";
+import CodingProfiles from "@/sections/CodingProfiles";
 import Contact from "@/sections/Contact";
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
         <Services />
         <Experience />
         <Projects />
+        <CodingProfiles />
         <Profile />
         <WhyMe />
         <Contact />
