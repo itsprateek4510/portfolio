@@ -156,22 +156,30 @@ export default function Contact() {
 
             {/* Right — Name logo */}
             <div className="hidden lg:flex items-center justify-center">
-              <div className="relative w-full max-w-[380px] aspect-[11/20] rounded-3xl overflow-hidden border border-border-subtle bg-gradient-to-b from-white/[0.04] to-transparent">
+              <div className="relative w-full max-w-[320px] aspect-[11/20] rounded-3xl overflow-hidden border border-border-subtle bg-gradient-to-b from-white/[0.05] to-transparent">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-60"
+                  className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "radial-gradient(60% 50% at 50% 45%, rgba(139,92,246,0.18) 0%, transparent 70%)",
+                      "radial-gradient(60% 45% at 50% 42%, rgba(139,92,246,0.18) 0%, transparent 72%)",
                   }}
                 />
                 <Image
                   src="/prateek-name-logo.png"
                   alt={personalInfo.name}
                   fill
-                  className="relative object-contain p-1"
-                  sizes="(max-width: 1024px) 0px, 380px"
+                  className="relative object-contain px-8 pt-9 pb-16"
+                  sizes="(max-width: 1024px) 0px, 320px"
                 />
+                <div className="absolute inset-x-0 bottom-0 border-t border-white/[0.06] bg-black/25 backdrop-blur-sm px-4 py-3.5 text-center">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-text-secondary">
+                    {personalInfo.name}
+                  </p>
+                  <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-text-muted">
+                    {personalInfo.role}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
