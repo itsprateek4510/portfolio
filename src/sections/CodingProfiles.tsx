@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Code } from "lucide-react";
 import Badge from "@/components/Badge";
+import { CodeforcesIcon, LeetCodeIcon } from "@/components/SocialIcons";
 import { personalInfo } from "@/data/siteData";
 
 // ─────────────────────────────────────────────────────────────
@@ -220,11 +221,15 @@ function CardShell({
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span
-              className="flex items-center justify-center w-9 h-9 rounded-xl border border-border-subtle bg-white/[0.04] text-[13px] font-bold"
+              className="flex items-center justify-center w-9 h-9 rounded-xl border border-border-subtle bg-white/[0.04]"
               style={{ color: accent }}
               aria-hidden="true"
             >
-              {title === "LeetCode" ? "LC" : "CF"}
+              {title === "LeetCode" ? (
+                <LeetCodeIcon size={18} />
+              ) : (
+                <CodeforcesIcon size={18} />
+              )}
             </span>
             <div>
               <h3 className="text-[15px] font-bold text-white tracking-tight leading-tight">
