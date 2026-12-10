@@ -23,6 +23,39 @@ export default function Contact() {
           transition={{ type: "spring", stiffness: 100, damping: 20 }}
           className="relative z-10 max-w-7xl mx-auto rounded-[40px] border border-border-subtle bg-surface-card/70 backdrop-blur-md card-glow overflow-hidden"
         >
+          {/* Graph-paper grid: minor cells, major rules, and dots at every major intersection */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage: [
+                "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px)",
+                "linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
+                "linear-gradient(to right, rgba(255,255,255,0.09) 1px, transparent 1px)",
+                "linear-gradient(to bottom, rgba(255,255,255,0.09) 1px, transparent 1px)",
+                "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.22) 1px, transparent 1px)",
+              ].join(", "),
+              backgroundSize:
+                "24px 24px, 24px 24px, 120px 120px, 120px 120px, 120px 120px",
+              backgroundPosition: "0 0, 0 0, 0 0, 0 0, -1px -1px",
+              maskImage:
+                "radial-gradient(ellipse 90% 80% at 50% 45%, black 30%, transparent 100%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 90% 80% at 50% 45%, black 30%, transparent 100%)",
+            }}
+          />
+          {/* Cool static bloom so the grid reads as a lit sheet of paper */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-16 w-[420px] h-[420px] rounded-full opacity-40 blur-[110px]"
+            style={{ background: "rgba(139, 92, 246, 0.35)" }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-28 -left-20 w-[380px] h-[380px] rounded-full opacity-30 blur-[110px]"
+            style={{ background: "rgba(56, 189, 248, 0.35)" }}
+          />
+
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 p-8 md:p-12">
             {/* Left — Content */}
             <div>
@@ -123,12 +156,20 @@ export default function Contact() {
 
             {/* Right — Name logo */}
             <div className="hidden lg:flex items-center justify-center">
-              <div className="w-full max-w-[380px] aspect-[3/5] rounded-3xl overflow-hidden border border-border-subtle relative">
+              <div className="relative w-full max-w-[380px] aspect-[11/20] rounded-3xl overflow-hidden border border-border-subtle bg-gradient-to-b from-white/[0.04] to-transparent">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-60"
+                  style={{
+                    background:
+                      "radial-gradient(60% 50% at 50% 45%, rgba(139,92,246,0.18) 0%, transparent 70%)",
+                  }}
+                />
                 <Image
                   src="/prateek-name-logo.png"
                   alt={personalInfo.name}
                   fill
-                  className="object-contain p-5"
+                  className="relative object-contain p-1"
                   sizes="(max-width: 1024px) 0px, 380px"
                 />
               </div>
