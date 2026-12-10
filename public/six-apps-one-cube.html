@@ -1,5 +1,4 @@
 <title>Six Apps, One Cube (Copy)</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: one full-window stage. The cube is the page; a title and three steps sit top-left, one link bottom-right. */
 :root{
@@ -226,7 +225,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
   'use strict';
 
   var MIN_CHROMIUM = 157;          // Chrome and Edge
-  var MIN_CLAUDE = '5.11492';      // Claude desktop app
 
   // ---------------------------------------------------------------- detection
 
@@ -234,7 +232,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
   // name or version. Both generations of the API count:
   //   current: <canvas content="drawable">, texElementSubImage2D, updateElementGeometry
   //   earlier: <canvas layoutsubtree>, texElementImage2D (Chromium builds before 157
-  //            with the feature switched on, such as the Claude desktop app)
+  //            with the feature switched on)
   function proto(name) {
     var c = root[name];
     return (c && c.prototype) || null;
@@ -289,9 +287,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
     var device = ios ? (/iPad/.test(ua) || touchMac ? 'ipad' : 'iphone') : android ? 'android' : 'computer';
 
     var browser = 'other', version = 0;
-    if (/\bClaude\/[\d.]+/.test(ua) && /Electron\//.test(ua)) {
-      browser = 'claude';
-    } else if (/Firefox\/|FxiOS\//.test(ua)) {
+    if (/Firefox\/|FxiOS\//.test(ua)) {
       browser = 'firefox'; version = num(/(?:Firefox|FxiOS)\/(\d+)/, ua);
     } else if (/Edg(?:e|A|iOS)?\/(\d+)/.test(ua)) {
       browser = 'edge'; version = num(/Edg(?:e|A|iOS)?\/(\d+)/, ua);
@@ -304,7 +300,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
   }
 
   // Test hook: add #unsupported=iphone (or ipad, android, safari, firefox,
-  // oldchrome, oldedge, claude, chrome) to the address to force the page.
+  // oldchrome, oldedge, chrome) to the address to force the page.
   // #unsupported=off skips it.
   var FAKE = {
     iphone:    { device: 'iphone',   browser: 'safari',  version: 26 },
@@ -314,7 +310,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
     firefox:   { device: 'computer', browser: 'firefox', version: 150 },
     oldchrome: { device: 'computer', browser: 'chrome',  version: 150 },
     oldedge:   { device: 'computer', browser: 'edge',    version: 150 },
-    claude:    { device: 'computer', browser: 'claude',  version: 0 },
     chrome:    { device: 'computer', browser: 'chrome',  version: MIN_CHROMIUM }
   };
   function forced() {
@@ -325,24 +320,20 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
   // ---------------------------------------------------------------- wording
 
   var RANGE = 'Chrome or Edge ' + MIN_CHROMIUM + ' or newer';
-  var CLAUDE = 'the Claude desktop app';
 
   // One short line for the minimal page.
   function line(env) {
     if (env.device !== 'computer') {
-      return 'Open this on a computer, in ' + RANGE + ' or in ' + CLAUDE + '.';
-    }
-    if (env.browser === 'claude') {
-      return 'Update ' + CLAUDE + ' to version ' + MIN_CLAUDE + ' or newer.';
+      return 'Open this on a computer, in ' + RANGE + '.';
     }
     if ((env.browser === 'chrome' || env.browser === 'edge') && env.version && env.version < MIN_CHROMIUM) {
       var name = env.browser === 'edge' ? 'Edge' : 'Chrome';
       return 'Update ' + name + ' to version ' + MIN_CHROMIUM + ' or newer. You have ' + env.version + '.';
     }
     if (env.browser === 'chrome' || env.browser === 'edge') {
-      return 'HTML-in-Canvas is switched off in this browser. Try an ordinary Chrome or Edge window, or ' + CLAUDE + '.';
+      return 'HTML-in-Canvas is switched off in this browser. Try an ordinary Chrome or Edge window.';
     }
-    return 'Open this in ' + RANGE + ', or in ' + CLAUDE + '.';
+    return 'Open this in ' + RANGE + '.';
   }
 
   // Steps for the full page. '{copy}' becomes a Copy link button.
@@ -353,18 +344,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
         lead: 'This ' + what + ' cannot show it yet. It takes a minute on a computer.',
         list: [
           'Send yourself this link. {copy}',
-          'Open it on a computer in ' + RANGE + '.',
-          'Or open it in ' + CLAUDE + ', version ' + MIN_CLAUDE + ' or newer.'
-        ]
-      };
-    }
-    if (env.browser === 'claude') {
-      return {
-        lead: 'Your Claude desktop app is one update away.',
-        list: [
-          'Open the Claude menu and choose Check for Updates.',
-          'Restart the app when it asks. You need version ' + MIN_CLAUDE + ' or newer.',
-          'Open this page again.'
+          'Open it on a computer in ' + RANGE + '.'
         ]
       };
     }
@@ -385,8 +365,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
         lead: 'This browser has HTML-in-Canvas turned off.',
         list: [
           'Copy this link. {copy}',
-          'Open it in an ordinary Chrome or Edge window, version ' + MIN_CHROMIUM + ' or newer.',
-          'Or open it in ' + CLAUDE + ', version ' + MIN_CLAUDE + ' or newer.'
+          'Open it in an ordinary Chrome or Edge window, version ' + MIN_CHROMIUM + ' or newer.'
         ]
       };
     }
@@ -395,8 +374,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
       lead: here + ' cannot show it yet. Chrome and Edge can.',
       list: [
         'Copy this link. {copy}',
-        'Open it in ' + RANGE + '.',
-        'Or open it in ' + CLAUDE + ', version ' + MIN_CLAUDE + ' or newer.'
+        'Open it in ' + RANGE + '.'
       ]
     };
   }
@@ -502,8 +480,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
       if (p && p.catch) p.catch(function () { v.controls = true; });
     }
     // Safari will not play a video straight from a data: address, so hand it a blob.
-    // The data is decoded here by hand: sandboxed pages (claude.ai artifacts among
-    // them) refuse fetch() and XHR of data: addresses.
+    // The data is decoded here by hand: sandboxed pages refuse fetch() and XHR of
+    // data: addresses.
     var src = o.video;
     if (/^data:/i.test(src)) {
       try { src = URL.createObjectURL(dataToBlob(src)); } catch (e) { src = o.video; }
@@ -653,8 +631,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
     gate: gate,
     show: show,
     hide: hide,
-    MIN_CHROMIUM: MIN_CHROMIUM,
-    MIN_CLAUDE: MIN_CLAUDE
+    MIN_CHROMIUM: MIN_CHROMIUM
   };
 })(typeof window !== 'undefined' ? window : this);
 </script>
@@ -1461,7 +1438,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ui);overflow:hidden;
 // The cube: WebGL scene, twisting, and the link between what is drawn and where the live HTML can be clicked.
 (function () {
   'use strict';
-  const EXPLAINER_URL = 'https://claude.ai/artifact/7cCNqKnoFSoib9SuNLB3vk';   // "What is this?" target. Leave empty to hide the link.
+  const EXPLAINER_URL = '';   // "What is this?" target. Empty hides the link.
   const TITLE = 'Six Apps, One Cube';
 
   const what = document.getElementById('what');

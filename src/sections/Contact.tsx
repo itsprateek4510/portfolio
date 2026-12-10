@@ -52,7 +52,7 @@ export default function Contact() {
             style={{ background: "rgba(56, 189, 248, 0.35)" }}
           />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 p-8 md:p-12">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[0.8fr_1.2fr] gap-10 p-8 md:p-12 lg:p-10">
             {/* Left — Content */}
             <div>
               <Badge icon={<CircleDot size={14} />}>Let&apos;s Connect</Badge>
@@ -152,7 +152,7 @@ export default function Contact() {
 
             {/* Right — Live "Six Apps, One Cube" experience */}
             <div className="hidden lg:flex items-center justify-center">
-              <div className="relative w-full max-w-[600px] aspect-[4/5] rounded-3xl overflow-hidden border border-border-subtle bg-[#0b0b10]">
+              <div className="relative w-full max-w-[760px] aspect-[4/5] rounded-3xl overflow-hidden border border-border-subtle bg-[#0b0b10]">
                 <iframe
                   src="/six-apps-one-cube.html"
                   title="Six Apps, One Cube — interactive showcase"
