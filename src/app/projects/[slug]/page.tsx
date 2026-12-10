@@ -482,6 +482,50 @@ export default async function ProjectDetailPage({
           </aside>
         </div>
 
+        {/* Screens */}
+        {project.gallery && project.gallery.length > 0 && (
+          <div className="mt-16">
+            <h2 className="text-2xl font-bold text-white tracking-tight">
+              Screens{" "}
+              <span className="font-serif italic font-normal text-text-secondary">
+                from the app
+              </span>
+            </h2>
+            <p className="mt-2 text-[14px] text-text-muted leading-relaxed max-w-2xl">
+              Captured on a real device running the Android client — online
+              checkout, offline packet hopping, and the settlement ledger behind
+              it.
+            </p>
+
+            <div className="mt-8 grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {project.gallery.map((shot) => (
+                <figure
+                  key={shot.src}
+                  className="rounded-[24px] border border-border-subtle bg-surface-card/70 backdrop-blur-md p-3"
+                >
+                  <div className="relative aspect-[9/19] w-full overflow-hidden rounded-xl border border-border-subtle bg-black/40">
+                    <Image
+                      src={shot.src}
+                      alt={`${project.title} — ${shot.title}`}
+                      fill
+                      sizes="(max-width: 1024px) 45vw, 280px"
+                      className="object-contain"
+                    />
+                  </div>
+                  <figcaption className="mt-3 px-1">
+                    <div className="text-[13px] font-semibold text-white">
+                      {shot.title}
+                    </div>
+                    <p className="mt-1 text-[12px] text-text-muted leading-relaxed">
+                      {shot.body}
+                    </p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Footer CTA */}
         <div className="mt-16 pt-8 border-t border-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-[14px] text-text-muted">

@@ -74,6 +74,13 @@ export interface TechBadge {
   icon?: StackIconName;
 }
 
+/** A captioned screen from an app project, shown in the detail page gallery. */
+export interface ProjectScreenshot {
+  src: string;
+  title: string;
+  body: string;
+}
+
 export interface Project {
   title: string;
   tagline: string;
@@ -87,6 +94,8 @@ export interface Project {
   domain: string;
   /** Optional screenshot shown in the card's browser frame (in /public). */
   image?: string;
+  /** Captioned screens rendered as a gallery on the detail page. */
+  gallery?: ProjectScreenshot[];
   /** Hex accent that tints this card's preview gradient and hover glow. */
   accent: string;
   featured?: boolean;
@@ -320,7 +329,64 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/itsprateek4510/payment-system",
     domain: "github.com/itsprateek4510/payment-system",
+    image: "/projects/meshpay-home-card.png",
     accent: "#10b981",
+    gallery: [
+      {
+        src: "/projects/meshpay-login.png",
+        title: "Sign-in",
+        body:
+          "Google sign-in binds each phone to the shared cloud wallet. The backend URL is configurable, so the app can point at an ngrok tunnel or an emulator host.",
+      },
+      {
+        src: "/projects/meshpay-home.png",
+        title: "Wallet home",
+        body:
+          "Balance, VPA and the two entry points: Scan & Pay online, or Mesh for offline hops. Header chips report cloud sync and mesh readiness.",
+      },
+      {
+        src: "/projects/meshpay-transactions.png",
+        title: "Wallets & activity",
+        body:
+          "One primary wallet per Google account, seeded with ₹10,000 for the demo, above the recent transaction list with amounts and timestamps.",
+      },
+      {
+        src: "/projects/meshpay-scan-pay.png",
+        title: "Scan & Pay",
+        body:
+          "Scan a Payment QR or paste an upimesh:// link. Checkout shows amount due, receiver VPA, note and payment ID before the payer confirms.",
+      },
+      {
+        src: "/projects/meshpay-relay.png",
+        title: "Mesh relay",
+        body:
+          "Nearby P2P radio over Bluetooth / Wi-Fi Direct, an offline test mode that pauses the cloud bridge, and the encrypted payment composer.",
+      },
+      {
+        src: "/projects/meshpay-hop-qr.png",
+        title: "Hop QR & bridge",
+        body:
+          "A pending packet rendered as a QR another phone can scan to carry it further, with the hop path and the DUPLICATE_DROPPED outcome.",
+      },
+      {
+        src: "/projects/meshpay-queue.png",
+        title: "Mesh packet queue",
+        body:
+          "Store-and-forward queue listing each packet, its hops and status; any phone that regains connectivity can bridge-settle it.",
+      },
+      {
+        src: "/projects/meshpay-ledger.png",
+        title: "Ledger & account",
+        body:
+          "Double-entry audit trail with the running balance after each debit, alongside device hop identity and key sync.",
+      },
+      {
+        src: "/projects/meshpay-bridge-log.png",
+        title: "Bridge log",
+        body:
+          "Every bridge settlement attempt recorded with packet hash, hop count and result — duplicates are dropped, never double-settled.",
+      },
+    ],
   },
   {
     title: "Git Clone — Python Implementation",
