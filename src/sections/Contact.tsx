@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import {
   CircleDot,
   MessageCircle,
@@ -151,32 +150,15 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Right — Name logo */}
+            {/* Right — Live "Six Apps, One Cube" experience */}
             <div className="hidden lg:flex items-center justify-center">
-              <div className="relative w-full max-w-[320px] aspect-[11/20] rounded-3xl overflow-hidden border border-border-subtle bg-gradient-to-b from-white/[0.05] to-transparent">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(60% 45% at 50% 42%, rgba(139,92,246,0.18) 0%, transparent 72%)",
-                  }}
+              <div className="relative w-full max-w-[600px] aspect-[4/5] rounded-3xl overflow-hidden border border-border-subtle bg-[#0b0b10]">
+                <iframe
+                  src="/six-apps-one-cube.html"
+                  title="Six Apps, One Cube — interactive showcase"
+                  loading="lazy"
+                  className="h-full w-full border-0"
                 />
-                <Image
-                  src="/prateek-name-logo.png"
-                  alt={personalInfo.name}
-                  fill
-                  className="relative object-contain px-8 pt-9 pb-16"
-                  sizes="(max-width: 1024px) 0px, 320px"
-                />
-                <div className="absolute inset-x-0 bottom-0 border-t border-white/[0.06] bg-black/25 backdrop-blur-sm px-4 py-3.5 text-center">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-text-secondary">
-                    {personalInfo.name}
-                  </p>
-                  <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-text-muted">
-                    {personalInfo.role}
-                  </p>
-                </div>
               </div>
             </div>
           </div>
