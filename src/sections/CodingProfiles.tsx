@@ -222,13 +222,13 @@ function CardShell({
           <div className="flex items-center gap-2.5">
             <span
               className="flex items-center justify-center w-9 h-9 rounded-xl border border-border-subtle bg-white/[0.04]"
-              style={{ color: accent }}
+              style={{ color: title === "LeetCode" ? "#ffa116" : "#1f8acb" }}
               aria-hidden="true"
             >
               {title === "LeetCode" ? (
-                <LeetCodeIcon size={18} />
+                <LeetCodeIcon size={20} />
               ) : (
-                <CodeforcesIcon size={18} />
+                <CodeforcesIcon size={20} />
               )}
             </span>
             <div>

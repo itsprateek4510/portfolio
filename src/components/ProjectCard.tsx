@@ -54,6 +54,8 @@ function BrowserPreview({
   featured?: boolean;
 }) {
   const primaryIcon = project.tech.find((t) => t.icon)?.icon;
+  const detailHref = `/projects/${projectSlug(project.title)}`;
+  const hasScreens = Boolean(project.gallery?.length);
   const className = `relative block w-full overflow-hidden rounded-xl border border-border-subtle bg-surface ${
     featured ? "aspect-[16/9]" : "aspect-[16/10]"
   }`;
@@ -87,10 +89,10 @@ function BrowserPreview({
               }
               className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
             />
-            {/* Hover veil + "Open live site" CTA */}
+            {/* Hover veil + open CTA */}
             <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black text-[12px] font-semibold translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                Open live site
+                {project.live ? "Open live site" : "View screens"}
                 <ArrowUpRight size={14} />
               </span>
             </div>
@@ -144,6 +146,14 @@ function BrowserPreview({
     >
       {content}
     </a>
+  ) : hasScreens ? (
+    <Link
+      href={detailHref}
+      aria-label={`View ${project.title} screens`}
+      className={className}
+    >
+      {content}
+    </Link>
   ) : (
     <div className={className}>{content}</div>
   );
