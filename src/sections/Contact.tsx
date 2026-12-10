@@ -23,7 +23,7 @@ export default function Contact() {
           transition={{ type: "spring", stiffness: 100, damping: 20 }}
           className="relative z-10 max-w-7xl mx-auto rounded-[40px] border border-border-subtle bg-surface-card/70 backdrop-blur-md card-glow overflow-hidden"
         >
-          {/* Graph-paper grid: minor cells, major rules, and dots at every major intersection */}
+          {/* Graph-paper grid: fine cells with a dot at every major intersection */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -31,13 +31,10 @@ export default function Contact() {
               backgroundImage: [
                 "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px)",
                 "linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
-                "linear-gradient(to right, rgba(255,255,255,0.09) 1px, transparent 1px)",
-                "linear-gradient(to bottom, rgba(255,255,255,0.09) 1px, transparent 1px)",
                 "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.22) 1px, transparent 1px)",
               ].join(", "),
-              backgroundSize:
-                "24px 24px, 24px 24px, 120px 120px, 120px 120px, 120px 120px",
-              backgroundPosition: "0 0, 0 0, 0 0, 0 0, -1px -1px",
+              backgroundSize: "24px 24px, 24px 24px, 120px 120px",
+              backgroundPosition: "0 0, 0 0, -1px -1px",
               maskImage:
                 "radial-gradient(ellipse 90% 80% at 50% 45%, black 30%, transparent 100%)",
               WebkitMaskImage:
